@@ -83,10 +83,13 @@ function RepairChoice({ repairs }: { repairs: BookingFormProps['repairs'] }) {
   // The repairs ticked in the last send, so they stay ticked when the form comes back.
   const sent = useSentValues()
   return (
-    <fieldset className="grid gap-3">
+        <fieldset className="grid gap-3" aria-describedby="repairs-hint">
       <legend className="mb-1 font-semibold">
         Repairs <span className="font-normal text-ink-soft">(optional)</span>
       </legend>
+            <p id="repairs-hint" className="text-ink-soft">
+        Not sure what you need? Choose Check, and describe the problem in the note.
+      </p>
       {repairs.map((repair) => {
         // To show each repair's price too, replace the line under this comment with this line:
         //   const label = repair.name + ', ' + formatPrice(repair.price)
